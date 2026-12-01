@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraDesk</title>
+    <link rel="icon" href="img/lorem-logo.jpg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="module" src="JS files/user.js" defer></script>
+
+  </head>
+
+  <body>
+    <aside id="aside" class="md:w-[35%] lg:w-[30%] bg-emerald-950 text-white p-6 flex flex-col hidden md:block">
+
+      <div class="flex text-center mb-10">
+        <div class="text-4xl mb-2"></div>
+        <h1 class="text-2xl font-bold">
+          Flora<span class="text-emerald-400">Desk</span>
+        </h1>
+        <img id="close" class="ml-auto md:hidden w-6 h-6" src="img/close-outline.svg" alt="close menu">
+      </div>
+
+      <nav>
+        <ul class="space-y-3">
+
+          <li>
+            <a href="#tableau" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-emerald-700 font-semibold">
+              <span>Tableau de bord</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#plantes"
+              class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:bg-emerald-900 hover:text-white">
+              <span>Plantes</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#meteo"
+              class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:bg-emerald-900 hover:text-white">
+              <span>Météo</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#parametres"
+              class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:bg-emerald-900 hover:text-white">
+              <span>Paramètres</span>
+            </a>
+          </li>
+
+        </ul>
+      </nav>
+
+    </aside>
+    <main id="main">
+      <img id="menu" class="md:hidden ml-auto w-6 h-6" src="img/menu-outline.svg" alt="menu">
+
+      <section id="Tableau">
+        <h1>Tableau de bord</h1>
+        <p id="total">Referance des Plantes</p>
+      </section>
+      <section id="Plantes">Plantes</section>
+      <section id="Meteo">Météo</section>
+      <section id="Parametres">Paramètres</section>
+    </main>
+    <footer class="bg-emerald-950 text-white p-8">
+      <div class="max-w-8xl mx-auto">
+
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-6 border-b border-emerald-900">
+
+          <div class="text-center md:text-left">
+            <p class="text-2xl font-bold">
+              Flora<span class="text-green-400">Desk</span>
+            </p>
+            <p class="text-sm text-gray-300 mt-1">
+              Cultivons un avenir plus vert.
+            </p>
+          </div>
+
+          <nav>
+            <ul class="flex flex-wrap justify-center gap-6 text-sm text-gray-300">
+              <li>
+                <a href="#tableau" class="hover:text-green-400">Tableau de bord</a>
+              </li>
+              <li>
+                <a href="#plantes" class="hover:text-green-400">Plantes</a>
+              </li>
+              <li>
+                <a href="#meteo" class="hover:text-green-400">Météo</a>
+              </li>
+              <li>
+                <a href="#parametres" class="hover:text-green-400">Paramètres</a>
+              </li>
+            </ul>
+          </nav>
+
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-400">
+          <p> Avenue Mohammed V, 10000 Rabat</p>
+          <p>&copy; 2026 FloraDesk — Tous droits réservés</p>
+        </div>
+
+      </div>
+    </footer>
+  </body>
+
+</html>
+</body>
+
+</html>
