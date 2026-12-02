@@ -7,65 +7,107 @@
     <title>FloraDesk</title>
     <link rel="icon" href="img/lorem-logo.jpg">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script type="module" src="JS files/user.js" defer></script>
+    <script type="module" src="JS files/render.js" defer></script>
 
   </head>
 
   <body>
-    <aside id="aside" class="md:w-[35%] lg:w-[30%] bg-emerald-950 text-white p-6 flex flex-col hidden md:block">
+    <main class="md:flex">
+      <aside id="aside"
+        class="md:w-[35%] lg:w-[30%] bg-emerald-950 text-white p-6 flex flex-col basis-1/6 hidden md:block">
 
-      <div class="flex text-center mb-10">
-        <div class="text-4xl mb-2"></div>
-        <h1 class="text-2xl font-bold">
-          Flora<span class="text-emerald-400">Desk</span>
-        </h1>
-        <img id="close" class="ml-auto md:hidden w-6 h-6" src="img/close-outline.svg" alt="close menu">
-      </div>
+        <div class="flex text-center mb-10">
+          <div class="text-4xl mb-2"></div>
+          <h1 class="text-2xl font-bold">
+            Flora<span class="text-emerald-400">Desk</span>
+          </h1>
+          <img id="close" class="ml-auto md:hidden w-6 h-6" src="img/close-outline.svg" alt="close menu">
+        </div>
+        <nav>
+          <ul class="space-y-3">
+            <li>
+              <a href="#tableauBord"
+                class="flex items-center gap-3 text-gray-300 px-4 py-3 rounded-xl hover:bg-emerald-900">
+                <span>Tableau de bord</span>
+              </a>
+            </li>
+            <li>
+              <a href="#plantes"
+                class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:bg-emerald-900">
+                <span>Plantes</span>
+              </a>
+            </li>
+            <li>
+              <a href="#meteo" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:bg-emerald-900">
+                <span>Météo</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+      <article id="article" class="w-full h-[100vh] overflow-scroll">
+        <img id="menu" class="md:hidden ml-auto w-6 h-6" src="img/menu-outline.svg" alt="menu">
+        <h1 id="tableauBord" class="text-3xl font-bold text-slate-800 m-5">Tableau de bord</h1>
+        <section id="tableau"></section>
 
-      <nav>
-        <ul class="space-y-3">
+        <h1 id="plantes" class="text-3xl font-bold text-slate-800 m-4">Les Plantes : </h1>
+        <button id="openBtn" class="bg-emerald-900 text-white m-4 p-3">Ajouté un plant</button>
 
-          <li>
-            <a href="#tableau" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-emerald-700 font-semibold">
-              <span>Tableau de bord</span>
-            </a>
-          </li>
+        <dialog id="ajoute" class="p-6 border-4 border-green-500">
+          <h2 class="text-xl font-bold text-green-950 mb-4">Ajouter une plante</h2>
 
-          <li>
-            <a href="#plantes"
-              class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:bg-emerald-900 hover:text-white">
-              <span>Plantes</span>
-            </a>
-          </li>
+          <form id="addForm" class="grid gap-3">
 
-          <li>
-            <a href="#meteo"
-              class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:bg-emerald-900 hover:text-white">
-              <span>Météo</span>
-            </a>
-          </li>
+            <label for="name" class="font-bold text-green-950">Nom</label>
+            <input id="name" type="text" required class="border-2 border-green-500 p-2">
 
-          <li>
-            <a href="#parametres"
-              class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:bg-emerald-900 hover:text-white">
-              <span>Paramètres</span>
-            </a>
-          </li>
+            <label for="scientificName" class="font-bold text-green-950">Le nome scientifique</label>
+            <input id="ScientificName" type="text" required class="border-2 border-green-500 p-2">
 
-        </ul>
-      </nav>
+            <label for="category" class="font-bold text-green-950">Catégorie</label>
+            <select id="category" required class="border-2 border-green-500 p-2">
+              <option value="">-- Choisir --</option>
+              <option>Intérieur</option>
+              <option>Extérieur</option>
+              <option>Succulente</option>
+              <option>Aromatique</option>
+            </select>
 
-    </aside>
-    <main id="main">
-      <img id="menu" class="md:hidden ml-auto w-6 h-6" src="img/menu-outline.svg" alt="menu">
+            <label for="watering" class="font-bold text-green-950">Watering</label>
+            <select id="watering" required class="border-2 border-green-500 p-2">
+              <option value="">-- Choisir --</option>
+              <option>Fréquent</option>
+              <option>Modéré</option>
+              <option>Faible</option>
+            </select>
 
-      <section id="Tableau">
-        <h1>Tableau de bord</h1>
-        <p id="total">Referance des Plantes</p>
-      </section>
-      <section id="Plantes">Plantes</section>
-      <section id="Meteo">Météo</section>
-      <section id="Parametres">Paramètres</section>
+            <label for="exposure" class="font-bold text-green-950">Exposition</label>
+            <select id="exposure" required class="border-2 border-green-500 p-2">
+              <option value="">-- Choisir --</option>
+              <option>Plein soleil</option>
+              <option>Lumière indirecte</option>
+              <option>Mi-ombre</option>
+            </select>
+
+            <label for="quantity" class="font-bold text-green-950">Quantité</label>
+            <input id="quantity" type="number" min="1" required class="border-2 border-green-500 p-2">
+
+            <label for="price" class="font-bold text-green-950">Prix unitaire (DH)</label>
+            <input id="price" type="number" min="0" step="0.01" required class="border-2 border-green-500 p-2">
+
+            <label for="image" class="font-bold text-green-950">URL image (optionnel)</label>
+            <input id="image" type="file" class="border-2 border-green-500 p-2">
+
+            <div class="flex gap-2 mt-2">
+              <button type="submit" class="bg-green-500 text-green-950 font-bold p-2">Ajouter</button>
+              <button type="button" id="closeBtn" class="bg-black text-white p-2">Annuler</button>
+            </div>
+          </form>
+        </dialog>
+
+        <section id="listplantes" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 m-4"></section>
+        <section id="meteo">Météo</section>
+      </article>
     </main>
     <footer class="bg-emerald-950 text-white p-8">
       <div class="max-w-8xl mx-auto">
@@ -92,10 +134,6 @@
               <li>
                 <a href="#meteo" class="hover:text-green-400">Météo</a>
               </li>
-              <li>
-                <a href="#parametres" class="hover:text-green-400">Paramètres</a>
-              </li>
-            </ul>
           </nav>
 
         </div>
