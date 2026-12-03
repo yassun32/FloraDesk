@@ -24,7 +24,7 @@
           <img id="close" class="ml-auto md:hidden w-6 h-6" src="img/close-outline.svg" alt="close menu">
         </div>
         <nav>
-          <ul class="space-y-3">
+          <ul id="list" class="space-y-3">
             <li>
               <a href="#tableauBord"
                 class="flex items-center gap-3 text-gray-300 px-4 py-3 rounded-xl hover:bg-emerald-900">
@@ -48,13 +48,14 @@
       <article id="article" class="w-full h-[100vh] overflow-scroll">
         <img id="menu" class="md:hidden ml-auto w-6 h-6" src="img/menu-outline.svg" alt="menu">
         <h1 id="tableauBord" class="text-3xl font-bold text-slate-800 m-5">Tableau de bord</h1>
+
         <section id="tableau"></section>
 
         <h1 id="plantes" class="text-3xl font-bold text-slate-800 m-4">Les Plantes : </h1>
         <button id="openBtn" class="bg-emerald-900 text-white m-4 p-3">Ajouté un plant</button>
 
         <dialog id="ajoute" class="p-6 border-4 border-green-500">
-          <h2 class="text-xl font-bold text-green-950 mb-4">Ajouter une plante</h2>
+          <h2 id="title" class="text-xl font-bold text-green-950 mb-4">Ajouter une plante</h2>
 
           <form id="addForm" class="grid gap-3">
 
@@ -67,13 +68,13 @@
             <label for="category" class="font-bold text-green-950">Catégorie</label>
             <select id="category" required class="border-2 border-green-500 p-2">
               <option value="">-- Choisir --</option>
-              <option>Intérieur</option>
-              <option>Extérieur</option>
-              <option>Succulente</option>
+              <option>Plante ornementale</option>
+              <option>Plante d'intérieur</option>
+              <option>Arbre fruitier</option>
               <option>Aromatique</option>
             </select>
 
-            <label for="watering" class="font-bold text-green-950">Watering</label>
+            <label for="watering" class="font-bold text-green-950">Arrosage</label>
             <select id="watering" required class="border-2 border-green-500 p-2">
               <option value="">-- Choisir --</option>
               <option>Fréquent</option>
@@ -81,12 +82,13 @@
               <option>Faible</option>
             </select>
 
-            <label for="exposure" class="font-bold text-green-950">Exposition</label>
-            <select id="exposure" required class="border-2 border-green-500 p-2">
+            <label for="exposition" class="font-bold text-green-950">Exposition</label>
+            <select id="exposition" required class="border-2 border-green-500 p-2">
               <option value="">-- Choisir --</option>
-              <option>Plein soleil</option>
-              <option>Lumière indirecte</option>
               <option>Mi-ombre</option>
+              <option>Lumière indirecte</option>
+              <option>Plein soleil</option>
+              <option>Ombre</option>
             </select>
 
             <label for="quantity" class="font-bold text-green-950">Quantité</label>
@@ -96,16 +98,16 @@
             <input id="price" type="number" min="0" step="0.01" required class="border-2 border-green-500 p-2">
 
             <label for="image" class="font-bold text-green-950">URL image (optionnel)</label>
-            <input id="image" type="file" class="border-2 border-green-500 p-2">
+            <input id="image" type="url" class="border-2 border-green-500 p-2">
 
             <div class="flex gap-2 mt-2">
-              <button type="submit" class="bg-green-500 text-green-950 font-bold p-2">Ajouter</button>
+              <button type="submit" id="ajouteBtn" class="bg-green-500 text-green-950 font-bold p-2">Ajouter</button>
               <button type="button" id="closeBtn" class="bg-black text-white p-2">Annuler</button>
             </div>
           </form>
         </dialog>
 
-        <section id="listplantes" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 m-4"></section>
+        <section id="listplantes" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 m-4"></section>
         <section id="meteo">Météo</section>
       </article>
     </main>

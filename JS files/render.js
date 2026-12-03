@@ -3,11 +3,13 @@ import { initialiser, sauvegarder } from "./store.js";
 
 const data = await initialiser();
 const plants = data.plants // car data il contiant un object entre un tableau
+const listplantes = document.getElementById("listplantes");
+const dialog = document.getElementById("ajoute");
 
-buttons()
 
 
-async function afficherStatistiaue() {
+
+function afficherStatistiaue() {
 
     const tableauBord = document.getElementById("tableau")
 
@@ -41,18 +43,21 @@ async function afficherStatistiaue() {
 }
 
 function afficherPlants(plants) {
-    const listplantes = document.getElementById("listplantes");
     listplantes.innerHTML = plants
         .map(plant => `
-             <div class="grid lg: border-4 border-green-500 m-2">
+             <div class="border-4 border-green-500 m-2">
                 <img 
                     src="${plant.image}"
                     alt="${plant.name}"
-                    class="w-full h-48 object-cover">
+                    class="w-full h-48 ">
 
                 <div class="p-4">
+                <div class="flex justify-between">
+                    <button data-id="${plant.id}" class="mudif text-gray-400 hover:text-white">✎</button>
+                    <button data-id="${plant.id}" class="supp text-red-500 hover:text-red-400">⌫</button>
+                </div>
                     <h3 class="text-xl font-bold text-green-950 mb-1">
-                        ${plant.name}
+                    ${plant.name}
                     </h3>
                     <p class="text-xl font-bold text-green-950 mb-1">
                        ScientificName : ${plant.scientificName}
@@ -73,24 +78,18 @@ function afficherPlants(plants) {
 }
 
 function ajoutePlants() {
-    const dialog = document.getElementById("ajoute");
     const openBtn = document.getElementById("openBtn");
     const closeBtn = document.getElementById("closeBtn");
     const form = document.getElementById("addForm");
 
-
-
-    // ouvrir le dialog
     openBtn.addEventListener("click", () => {
         dialog.showModal();
     });
 
-    // fermer le dialog
     closeBtn.addEventListener("click", () => {
         dialog.close();
     });
 
-    // quand on clique sur "Ajouter"
     form.addEventListener("submit", (e) => {
         e.preventDefault();
         plants.push({
@@ -113,7 +112,57 @@ function ajoutePlants() {
         dialog.close(); // y7bs dialog
     })
 }
+function modifier() {
+    const nameInput = document.getElementById("name");
+    const categoryInput = document.getElementById("category");
+    const exposureInput = document.getElementById("exposition");
+    const wateringInput = document.getElementById("watering");
+    const scientificInput = document.getElementById("ScientificName");
+    const quantityInput = document.getElementById("quantity");
+    const priceInput = document.getElementById("price");
+    const imageInput = document.getElementById("image");
+    const title = document.getElementById("title");
+    const ajouteBtn = document.getElementById("ajouteBtn");
 
+
+    listplantes.addEventListener("click", (event) => {
+        const btn = event.target.closest("button");
+        if (!btn) return;                       // click machi 3la button
+
+        const id = btn.dataset.id;
+        const item = plants.find((p) => p.id === id);
+        if (!item) return;
+
+        if (btn.classList.contains("mudif")) {
+            title.textContent = "Modifier une plante :";
+            ajouteBtn.textContent = "Modifier"
+
+            nameInput.value = item.name;
+            categoryInput.value = item.category;
+            exposureInput.value = item.exposition;
+            wateringInput.value = item.watering;
+            scientificInput.value = item.scientificName;
+            quantityInput.value = item.quantity;
+            priceInput.value = item.price;
+            imageInput.value = item.image === "img/default.jpg" ? "" : item.image;
+            console.log("imageInput:", imageInput);
+            console.log("item:", item);
+
+
+            dialog.showModal();
+        }
+
+        else if (btn.classList.contains("supp")) {
+            if (!confirm(`Supprimer « ${item.name} » ?`)) return;
+            plants = plants.filter((p) => p.id !== id);
+            afficherPlantes();
+        }
+    });
+}
+
+modifier();
+buttons()
 afficherStatistiaue();
 afficherPlants(plants);
 ajoutePlants()
+modifier()

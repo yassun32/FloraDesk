@@ -3,13 +3,12 @@ export function buttons() {
     const menuButtom = document.getElementById('menu')
     const aside = document.getElementById('aside')
     const article = document.getElementById('article')
-
+    const li = document.getElementById("list")
     closeButtom.addEventListener("click", () => {
         if (closeButtom) {
             aside.classList.add('hidden')
             menuButtom.classList.remove('hidden')
             article.classList.remove('hidden')
-
         }
     }
     )
@@ -22,4 +21,10 @@ export function buttons() {
         }
     }
     )
+    li.addEventListener("click", () => {
+        aside.classList.add('hidden')
+        menuButtom.classList.remove('hidden')
+        article.classList.remove('hidden')
+    })
+
 }
