@@ -17,12 +17,13 @@ const quantityInput = document.getElementById("quantity");
 const priceInput = document.getElementById("price");
 const imageInput = document.getElementById("image");
 let item = null; // Mode Ajout
-
+    
 function afficherStatistiaue() {
 
     const tableauBord = document.getElementById("tableau")
 
     const totales = plants.length;
+    console.log(totales)
     const quantite = plants.reduce((acc, el) => {
         return acc + el.quantity
     }, 0);
@@ -141,6 +142,7 @@ function ajoutePlants() {
         }
 
         sauvegarder(plants);
+        afficherStatistiaue()
         afficherPlants(plants);
 
         item = null;
@@ -149,7 +151,7 @@ function ajoutePlants() {
         dialog.close();
     });
 }
-function modifier() {
+function modifier() {afficherStatistiaue()
 
     listplantes.addEventListener("click", (event) => {
 
@@ -190,6 +192,7 @@ function modifier() {
             plants.splice(index, 1);
 
             sauvegarder(plants);
+            afficherStatistiaue();
             afficherPlants(plants);
         }
     });
