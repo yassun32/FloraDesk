@@ -53,8 +53,13 @@ function afficherPlants(plants) {
 
                 <div class="p-4">
                 <div class="flex justify-between">
-                    <button data-id="${plant.id}" class="mudif text-gray-400 hover:text-white">✎</button>
-                    <button data-id="${plant.id}" class="supp text-red-500 hover:text-red-400">⌫</button>
+                    <button data-id="${plant.id}" class="mudif text-gray-600">✎</button>
+                    ${plant.quantity <= 5 ? `
+                    <p class="bg-red-400 p-2 m-2">
+                        Stock critique
+                    </p>
+                ` : ""}
+                    <button data-id="${plant.id}" class="supp text-red-500">⌫</button>
                 </div>
                     <h3 class="text-xl font-bold text-green-950 mb-1">
                     ${plant.name}
@@ -71,10 +76,13 @@ function afficherPlants(plants) {
                     <p class="text-xl font-bold text-green-950 mb-1">
                         ${plant.price} DH
                     </p>
+                    
+                    
                 </div>
             </div>
         `)
-        .join("");
+    .join("");
+
 }
 
 function ajoutePlants() {
@@ -127,7 +135,7 @@ function modifier() {
 
     listplantes.addEventListener("click", (event) => {
         const btn = event.target.closest("button");
-        if (!btn) return;                       // click machi 3la button
+        if (!btn) return;                       // si le click pas sur les button  
 
         const id = btn.dataset.id;
         const item = plants.find((p) => p.id === id);
@@ -155,7 +163,7 @@ function modifier() {
         else if (btn.classList.contains("supp")) {
             if (!confirm(`Supprimer « ${item.name} » ?`)) return;
             plants = plants.filter((p) => p.id !== id);
-            afficherPlantes();
+            afficherPlantes(plants);
         }
     });
 }
