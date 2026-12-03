@@ -1,4 +1,4 @@
-import { buttons } from "./user.js";
+import { buttons, meteo } from "./user.js";
 import { initialiser, sauvegarder } from "./store.js";
 
 const data = await initialiser();
@@ -23,7 +23,6 @@ function afficherStatistiaue() {
     const tableauBord = document.getElementById("tableau")
 
     const totales = plants.length;
-    console.log(totales)
     const quantite = plants.reduce((acc, el) => {
         return acc + el.quantity
     }, 0);
@@ -204,4 +203,5 @@ afficherPlants(plants);
 ajoutePlants()
 modifier();
 buttons()
+meteo()
 
