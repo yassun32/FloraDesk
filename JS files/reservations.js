@@ -9,7 +9,3 @@
 // │   │   ├── inscrireEnAttente(trip, p)
 // │   │   └── retirerDeAttente(trip, i)
 //border-2 : épaisseur du cadre.
-import { initialiser, sauvegarder } from "./store.js";
-
-const plants = await initialiser()
-console.log(plants)

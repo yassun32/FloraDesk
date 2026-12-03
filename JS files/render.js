@@ -5,9 +5,18 @@ const data = await initialiser();
 const plants = data.plants // car data il contiant un object entre un tableau
 const listplantes = document.getElementById("listplantes");
 const dialog = document.getElementById("ajoute");
-
-
-
+const form = document.getElementById("addForm");
+const title = document.getElementById("title");
+const ajouteBtn = document.getElementById("ajouteBtn");
+const nameInput = document.getElementById("name");
+const categoryInput = document.getElementById("category");
+const expositionInput = document.getElementById("exposition");
+const wateringInput = document.getElementById("watering");
+const scientificInput = document.getElementById("ScientificName");
+const quantityInput = document.getElementById("quantity");
+const priceInput = document.getElementById("price");
+const imageInput = document.getElementById("image");
+let item = null; // Mode Ajout
 
 function afficherStatistiaue() {
 
@@ -53,13 +62,13 @@ function afficherPlants(plants) {
 
                 <div class="p-4">
                 <div class="flex justify-between">
-                    <button data-id="${plant.id}" class="mudif text-gray-600">✎</button>
+                    <button data-id="${plant.id}" class="mudif text-xl">✎</button>
                     ${plant.quantity <= 5 ? `
                     <p class="bg-red-400 p-2 m-2">
                         Stock critique
                     </p>
                 ` : ""}
-                    <button data-id="${plant.id}" class="supp text-red-500">⌫</button>
+                    <button data-id="${plant.id}" class="supp text-red-700">⌫</button>
                 </div>
                     <h3 class="text-xl font-bold text-green-950 mb-1">
                     ${plant.name}
@@ -81,16 +90,20 @@ function afficherPlants(plants) {
                 </div>
             </div>
         `)
-    .join("");
+        .join("");
 
 }
 
 function ajoutePlants() {
     const openBtn = document.getElementById("openBtn");
     const closeBtn = document.getElementById("closeBtn");
-    const form = document.getElementById("addForm");
 
     openBtn.addEventListener("click", () => {
+
+        title.textContent = "Ajouter une plante";
+        ajouteBtn.textContent = "Ajouter";
+
+        form.reset();
         dialog.showModal();
     });
 
@@ -100,77 +113,92 @@ function ajoutePlants() {
 
     form.addEventListener("submit", (e) => {
         e.preventDefault();
-        plants.push({
-            id: `plt-${plants.length + 1}`,
-            name: document.getElementById("name").value,
-            category: document.getElementById("category").value,
-            exposure: document.getElementById("exposure").value,
-            scientificName: document.getElementById("ScientificName").value,
-            quantity: Number(document.getElementById("quantity").value),
-            price: Number(document.getElementById("price").value),
-            image: document.getElementById("image").value || "img/default.jpg"
-        });
 
-        sauvegarder(plants)
-        console.log(plants)
-        initialiser()
+        if (item) {
+            // Modification
+            item.name = nameInput.value;
+            item.category = categoryInput.value;
+            item.exposition = expositionInput.value;
+            item.watering = wateringInput.value;
+            item.scientificName = scientificInput.value;
+            item.quantity = Number(quantityInput.value);
+            item.price = Number(priceInput.value);
+            item.image = imageInput.value || "img/default.jpg";
+
+        } else {
+            // Ajout
+            plants.push({
+                id: `plt-${plants.length + 1}`,
+                name: nameInput.value,
+                category: categoryInput.value,
+                exposition: expositionInput.value,
+                watering: wateringInput.value,
+                scientificName: scientificInput.value,
+                quantity: Number(quantityInput.value),
+                price: Number(priceInput.value),
+                image: imageInput.value || "img/default.jpg"
+            });
+        }
+
+        sauvegarder(plants);
         afficherPlants(plants);
 
-        form.reset();   // y7yed dakchi li ktebti
-        dialog.close(); // y7bs dialog
-    })
+        item = null;
+
+        form.reset();
+        dialog.close();
+    });
 }
 function modifier() {
-    const nameInput = document.getElementById("name");
-    const categoryInput = document.getElementById("category");
-    const exposureInput = document.getElementById("exposition");
-    const wateringInput = document.getElementById("watering");
-    const scientificInput = document.getElementById("ScientificName");
-    const quantityInput = document.getElementById("quantity");
-    const priceInput = document.getElementById("price");
-    const imageInput = document.getElementById("image");
-    const title = document.getElementById("title");
-    const ajouteBtn = document.getElementById("ajouteBtn");
-
 
     listplantes.addEventListener("click", (event) => {
+
         const btn = event.target.closest("button");
-        if (!btn) return;                       // si le click pas sur les button  
+        if (!btn) return;
 
         const id = btn.dataset.id;
-        const item = plants.find((p) => p.id === id);
-        if (!item) return;
+        const plant = plants.find((p) => p.id === id);
+        console.log(plant)
+
+        if (!plant) return;
 
         if (btn.classList.contains("mudif")) {
+
+            item = plant;
+
             title.textContent = "Modifier une plante :";
-            ajouteBtn.textContent = "Modifier"
+            ajouteBtn.textContent = "Modifier";
 
-            nameInput.value = item.name;
-            categoryInput.value = item.category;
-            exposureInput.value = item.exposition;
-            wateringInput.value = item.watering;
-            scientificInput.value = item.scientificName;
-            quantityInput.value = item.quantity;
-            priceInput.value = item.price;
-            imageInput.value = item.image === "img/default.jpg" ? "" : item.image;
-            console.log("imageInput:", imageInput);
-            console.log("item:", item);
-
+            nameInput.value = plant.name;
+            categoryInput.value = plant.category;
+            expositionInput.value = plant.exposition;
+            wateringInput.value = plant.watering;
+            scientificInput.value = plant.scientificName;
+            quantityInput.value = plant.quantity;
+            priceInput.value = plant.price;
+            imageInput.value = plant.image === "img/default.jpg" ? "" : plant.image;
 
             dialog.showModal();
         }
 
         else if (btn.classList.contains("supp")) {
-            if (!confirm(`Supprimer « ${item.name} » ?`)) return;
-            plants = plants.filter((p) => p.id !== id);
-            afficherPlantes(plants);
+
+            if (!confirm(`Supprimer « ${plant.name} » ?`)) return;
+
+            const index = plants.findIndex(p => p.id === id);
+
+            plants.splice(index, 1);
+
+            sauvegarder(plants);
+            afficherPlants(plants);
         }
     });
 }
+//.gitignore
 
-modifier();
-buttons()
 afficherStatistiaue();
 afficherPlants(plants);
 ajoutePlants()
-modifier()
+modifier();
+buttons()
+
