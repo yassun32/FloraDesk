@@ -17,7 +17,7 @@ const quantityInput = document.getElementById("quantity");
 const priceInput = document.getElementById("price");
 const imageInput = document.getElementById("image");
 let item = null; // Mode Ajout
-    
+
 function afficherStatistiaue() {
 
     const tableauBord = document.getElementById("tableau")
@@ -52,6 +52,7 @@ function afficherStatistiaue() {
 }
 
 function afficherPlants(plants) {
+    console.log(plants)
     listplantes.innerHTML = plants
         .map(plant => `
              <div class="border-4 border-green-500 m-2">
@@ -150,7 +151,8 @@ function ajoutePlants() {
         dialog.close();
     });
 }
-function modifier() {afficherStatistiaue()
+function modifier() {
+    afficherStatistiaue()
 
     listplantes.addEventListener("click", (event) => {
 
@@ -197,6 +199,107 @@ function modifier() {afficherStatistiaue()
     });
 }
 //.gitignore
+
+const searchInput = document.getElementById("search")
+const categorySelect = document.getElementById("searchCategory")
+const sortSelect = document.getElementById("tri")
+
+
+
+// function applyFilters() {
+//   const input = searchInput.value.trim().toLowerCase()
+//   const category = categorySelect.value
+//   const sort = sortSelect.value
+//   console.log(input)
+//   console.log(category)
+//   console.log(sort)
+
+//   // 1. filtre (recherche + catégorie)
+//   let result = plants.filter(plant => {
+//     const matchSearch =
+//       plant.name.toLowerCase().includes(input) ||
+//       plant.scientificName.toLowerCase().includes(input )
+
+//     const matchCategory =
+//       category === "-- Choisir --" || plant.category === category
+
+//     return matchSearch && matchCategory
+//   })
+
+//   // 2. tri
+//   switch (sort) {
+//     case "prix croissant":
+//       result.sort((a, b) => a.price - b.price)
+//       break
+//     case "prix décroissant":
+//       result.sort((a, b) => b.price - a.price)
+//       break
+//     case "A-Z":
+//       result.sort((a, b) => a.name.localeCompare(b.name))
+//       break
+//     case "Z-A":
+//       result.sort((a, b) => b.name.localeCompare(a.name))
+//       break
+//     case "quantité croissant":
+//       result.sort((a, b) => a.quantity - b.quantity)
+//       break
+//     case "quantité décroissant":
+//       result.sort((a, b) => b.quantity - a.quantity)
+//       break
+//   }
+
+//   afficherPlants(result)
+// }
+function FilterSearchTri(data, searchword, selectedcategory, sort) {
+    let result = data.filter(plant => {
+        return selectedcategory === "" || plant.category === selectedcategory;
+    });
+
+
+    result = result.filter(plant => {
+        return plant.name.toLowerCase().includes(searchword.toLowerCase()) || plant.scientificName.toLowerCase().includes(searchword.toLowerCase());
+    });
+    switch (sort) {
+        case "prix croissant":
+            result.sort((a, b) => a.price - b.price)
+            break
+        case "prix décroissant":
+            result.sort((a, b) => b.price - a.price)
+            break
+        case "A-Z":
+            result.sort((a, b) => a.name.localeCompare(b.name))
+            break
+        case "Z-A":
+            result.sort((a, b) => b.name.localeCompare(a.name))
+            break
+        case "quantité croissant":
+            result.sort((a, b) => a.quantity - b.quantity)
+            break
+        case "quantité décroissant":
+            result.sort((a, b) => b.quantity - a.quantity)
+            break
+    }
+    afficherPlants(result)
+
+}
+
+searchInput.addEventListener("input", e => {
+
+    console.log(searchInput.value)
+    FilterSearchTri(plants, searchInput.value, categorySelect.value, sortSelect.value)
+}
+)
+categorySelect.addEventListener("change",e => {
+
+    console.log(categorySelect.value)
+    FilterSearchTri(plants, searchInput.value, categorySelect.value, sortSelect.value)
+})
+
+sortSelect.addEventListener("change", e => {
+
+    console.log(categorySelect.value)
+    FilterSearchTri(plants, searchInput.value, categorySelect.value, sortSelect.value)
+})
 
 afficherStatistiaue();
 afficherPlants(plants);
