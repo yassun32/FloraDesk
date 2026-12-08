@@ -39,7 +39,6 @@ export function meteo() {
     searchWeatherBtn.addEventListener("click", async () => {
 
         const cityName = cityInput.value.trim();
-        console.log(cityName)
         if (cityName === "") {
             weatherResult.textContent = "Veuillez saisir le nom d'une ville.";
             return;
